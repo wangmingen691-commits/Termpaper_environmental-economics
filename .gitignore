@@ -1,0 +1,14 @@
+__pycache__/
+~$*
+组长私用*/
+01_组长交付.zip
+第一阶段_组长核对答案.csv
+team/01/delivery/01_决策表.xlsx
+team/01/delivery/01_研究说明.docx
+team/01/delivery/01_验收会.md
+team/01/delivery/01_check.py
+docs/proposal.pdf
+pilot_output/*.json
+pilot_output/*comparisons.csv
+pilot_output/dose_*.csv
+pilot_output/weekly_placebo_*.csv

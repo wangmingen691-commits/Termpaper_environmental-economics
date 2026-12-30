@@ -1,0 +1,4 @@
+sources/* -text
+pilot_output/* -text
+*.zip -text
+*.pdf -text
