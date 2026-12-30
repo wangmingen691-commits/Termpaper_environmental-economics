@@ -1,0 +1,960 @@
+{
+  "panel_version": "04-panel-v2",
+  "built_at_utc": "2026-12-30T11:24:09+00:00",
+  "generator": "team/04/delivery/04_build_panel.py",
+  "status": "最终 v2（本地生成，尚未上传 GitHub，待用户上传）；已按 2 号成员 v1.0 税额表回填，权重/指定区等证据档位保留在 tax_evidence_status",
+  "inputs": {
+    "extracted_prices_path": "pilot_output/extracted_prices.csv",
+    "extracted_prices_sha256": "5308917e42cad61102b60996c9db27296a59a34b453ba6ae5900f6f2ab4821e0",
+    "source_manifest_path": "pilot_output/source_manifest.csv",
+    "source_manifest_sha256": "f95a79a27f15edc18c0c32357a63d4242653c28da319130a0b40f303b3662ea3",
+    "markets_path": "markets.csv",
+    "markets_sha256": "295c3af11d2d00fc73135faa0b4209539dd6413a36b22b153a5c954c308d8d8f",
+    "sources_hash_check": [
+      {
+        "file": "sources/gas_weekly_2015.pdf",
+        "sha256": "2b0ae4aaa590ca2f2a2579d1985b15b6b25d60667b6cc935473f702bcc5321e1",
+        "matches_manifest": true,
+        "price_rows_manifest": 4836
+      },
+      {
+        "file": "sources/premium_weekly_2015.pdf",
+        "sha256": "38190a7b5ee90ee483188138ad426156e2f12fd91eb7e1fdb0f55861a2ded938",
+        "matches_manifest": true,
+        "price_rows_manifest": 4836
+      },
+      {
+        "file": "sources/diesel_weekly_2015.pdf",
+        "sha256": "88cf9bc2221b53b54f37a5906f241ce0edbf646112e808fe3405b82a7afa6e9f",
+        "matches_manifest": true,
+        "price_rows_manifest": 4888
+      },
+      {
+        "file": "sources/pme_weekly_2015.pdf",
+        "sha256": "9bded6b1ae7ca1ddf6017e619a0da8ed2116039bbde3539759813c19cec001e2",
+        "matches_manifest": true,
+        "price_rows_manifest": 5096
+      },
+      {
+        "file": "sources/gas_weekly_2016.pdf",
+        "sha256": "fc59b890f99ca0081aa337aa90a73222d2f24aa31235e77df6eb37456e3c7faa",
+        "matches_manifest": true,
+        "price_rows_manifest": 4836
+      },
+      {
+        "file": "sources/diesel_weekly_2016.pdf",
+        "sha256": "81aa0b2e26b388c34699bf890f722dc6465f1d196a791a336a87dfaf2126a7a2",
+        "matches_manifest": true,
+        "price_rows_manifest": 4836
+      },
+      {
+        "file": "sources/gas_daily_2014.pdf",
+        "sha256": "ffb08e77fa91752ff3b20999f6d8f282f4da2951421f7a057983ccab8e6b58f8",
+        "matches_manifest": true,
+        "price_rows_manifest": 13800
+      },
+      {
+        "file": "sources/gas_daily_2015.pdf",
+        "sha256": "bf724dfb2590217ebb7ba9c665a2c78f1c344f607b960616949e55437568f06b",
+        "matches_manifest": true,
+        "price_rows_manifest": 17043
+      },
+      {
+        "file": "sources/iqca_daily_2015.pdf",
+        "sha256": "75a57ed6d23aba1acf95694c39e26bb043b957cff57593724d97959acd3b2a71",
+        "matches_manifest": true,
+        "price_rows_manifest": 24206
+      }
+    ]
+  },
+  "tax_integration": {
+    "source_path": "team/02/02_税额.xlsx",
+    "source_sha256": "8d1396ed3f4e3a9dade8524236b629857f241ef92fa746a9ef674b68f70b9ce4",
+    "source_version": "2号成员 v1.0（2026-12-30；远端 main 短提交 eddd012）",
+    "source_workbook_sheets": [
+      "七市场税额表",
+      "法定档位与含税算式",
+      "IQCA交叉验证"
+    ],
+    "snapshot_directory": "team/04/delivery/reference/member02_v1_0",
+    "snapshot_files": [
+      {
+        "path": "team/04/delivery/reference/member02_v1_0/02_税额.xlsx",
+        "bytes": 10827,
+        "sha256": "8d1396ed3f4e3a9dade8524236b629857f241ef92fa746a9ef674b68f70b9ce4"
+      },
+      {
+        "path": "team/04/delivery/reference/member02_v1_0/02_政策核验与计算说明.md",
+        "bytes": 8714,
+        "sha256": "ecc5340caeb51d2784af9de21c9b3a81699117fc265a8eb45710d838aea3cc3c"
+      },
+      {
+        "path": "team/04/delivery/reference/member02_v1_0/02_交接.md",
+        "bytes": 2206,
+        "sha256": "5b819d66ea3a077ede52ffbd86a0f661990d033c1d2c05514c99b9842a68173d"
+      },
+      {
+        "path": "team/04/delivery/reference/member02_v1_0/02_crosscheck.py",
+        "bytes": 3664,
+        "sha256": "60ac0fa6503a2b720b50d6a2a043c06d80bd7f6282f2c460e17c0d6c6c024dd7"
+      }
+    ],
+    "panel_column": "tax_change_cpl",
+    "panel_sign_convention": "正=减税力度，负=增税力度；单位 ¢/L。由 2 号表 I 列取反，I 为价格方向（负=减税）。",
+    "definition": "本市场适用的汽油含税有效税额变化的『全额传导基准』（改革使本市场单位税额下降的幅度），不是实现价格变化、不是回归估计、不是相对对照组的处理强度差。",
+    "member02_I_definition": "含税全额传导基准(¢/L)：价格方向，负值；表内已计 GST/QST。",
+    "multiplier_additive": 1.14975,
+    "multiplier_compound_reference": 1.154737,
+    "baseline_tax_base": "仅汽油从量税（改革前/后优惠的法定未计税口径）；不含其他油品，不把税率百分数直接当税额。",
+    "effective_date": "2015-04-01",
+    "announcement_date": "2015-03-26",
+    "near_minus_outer_inclusive_fullpass_cpl": 2.3,
+    "near_minus_zero_control_inclusive_fullpass_cpl": 3.45,
+    "rounding_note": "2 号表 I 已按 0.01 ¢/L 四舍五入；本脚本直接取 -I，不重新按未取整值覆盖。相加口径与复合口径的差别由 2 号表说明保留。",
+    "nonmissing_rule": "v2 税额 364/364 已数值回填；零是 2 号表映射的基准值，不是缺失。",
+    "member02_qualifications": [
+      "NEAR/OUTER：法定档明确但样本平均增额由 IQCA 差分反推，站点销量权重未取得、待核；OUTER 反推 0.96≈1.00，表 I 的 -1.15 按名义 1.00×1.14975。",
+      "COLLINES/NORTH/JOLIETTE：非边境法定0、改革周相对基准无实质跳变（NORTH −0.05 噪声）；是否落入指定区覆盖名单待核。",
+      "ROUYN：IQCA 差分基准，定义为相对0；其绝对政策暴露尚未独立证明，不应称已证实纯对照。",
+      "MONTREAL：非边境0、无相对跳变；ARTM +3 ¢/L 交通附加改革前后恒定，只影响水平不影响改革差分。",
+      "IQCA 价格中税项构成与历史法定原文仍缺独立取得渠道（2 号交接中注明沙箱预算原文访问受限）；4 号只能回填 2 号表并保留证据档位，不能升级为已独立核实。"
+    ],
+    "formula_rows_from_member02": [
+      {
+        "item": "公告日期",
+        "value_or_basis": "2015-03-26",
+        "note": "2015–2016 预算公布",
+        "source": "预算演讲稿封面；引言[1]"
+      },
+      {
+        "item": "生效日期",
+        "value_or_basis": "2015-04-01",
+        "note": "汽油从量税减让扩大",
+        "source": "预算补充说明 A.129–A.131；引言[2]"
+      },
+      {
+        "item": "边境四档增额（近→远）",
+        "value_or_basis": "4 / 3 / 2 / 1 ¢/L",
+        "note": "按常用可通行道路最短距离分档；距离断点【待核实】",
+        "source": "FEASIBILITY.md；预算补充说明 A.129–A.131"
+      },
+      {
+        "item": "指定区变化",
+        "value_or_basis": "1 → 2 ¢/L（+1）",
+        "note": "不得将省界周边一律视为零暴露",
+        "source": "FEASIBILITY.md"
+      },
+      {
+        "item": "旧→新优惠区间",
+        "value_or_basis": "1–4 → 2–8 ¢/L",
+        "note": "安省边境各档优惠翻倍",
+        "source": "引言[1–3]；Dépenses fiscales PDF p.287"
+      },
+      {
+        "item": "联邦 GST",
+        "value_or_basis": "5%",
+        "note": "作用于含燃油税的零售价",
+        "source": "gasquebec.ca 价格构成；T-1 第 2 条"
+      },
+      {
+        "item": "魁省 QST",
+        "value_or_basis": "9.975%",
+        "note": "税基含 GST；与燃油税联动",
+        "source": "gasquebec.ca 价格构成"
+      },
+      {
+        "item": "含税乘数（相加口径）",
+        "value_or_basis": "1.149750",
+        "note": "1 + 5% + 9.975%；组长验收口径",
+        "source": "本表算式"
+      },
+      {
+        "item": "含税乘数（复合口径）",
+        "value_or_basis": "1.154737",
+        "note": "(1+5%)×(1+9.975%)，QST 税基含 GST",
+        "source": "本表算式"
+      },
+      {
+        "item": "近组有效减额（税前）",
+        "value_or_basis": "3.00 ¢/L",
+        "note": "0–15 km 跨档按站点加权；权重【待核实】，由 IQCA 差分反推",
+        "source": "02_crosscheck.py；IQCA 日表 p.20"
+      },
+      {
+        "item": "外组有效减额（税前）",
+        "value_or_basis": "1.00 ¢/L",
+        "note": "15–20 km & Papineau；权重【待核实】",
+        "source": "02_crosscheck.py；IQCA 日表 p.20"
+      },
+      {
+        "item": "近−外含税减额差",
+        "value_or_basis": "2.30 ¢/L",
+        "note": "(3−1)×1.14975；复合口径 2.31",
+        "source": "组长验收标准；本表算式"
+      },
+      {
+        "item": "近组含税全额传导基准",
+        "value_or_basis": "3.45 ¢/L",
+        "note": "3.00×1.14975；复合口径 3.46",
+        "source": "本表算式"
+      },
+      {
+        "item": "财政成本（预算测算）",
+        "value_or_basis": "约 1,000 万加元/年",
+        "note": "新增措施预算测算，非实际值",
+        "source": "FEASIBILITY.md；预算"
+      },
+      {
+        "item": "访问受限原文",
+        "value_or_basis": "A.129–A.131 / CA-1-V / T-1 R.1 / 监管周报",
+        "note": "本轮沙箱代理不可访问；页码引自组内文件，待联网复核",
+        "source": "official_log.txt / official_log2.txt"
+      }
+    ],
+    "iqca_crosscheck_rows_from_member02": [
+      {
+        "market_code": "NEAR",
+        "pre_mean_0330_0331_cpl": 102.5,
+        "post_mean_0401_0402_cpl": 97.8,
+        "raw_change_cpl": -4.7,
+        "relative_to_rouyn_change_cpl": -3.45,
+        "inferred_untaxed_increment_cpl": 3.0
+      },
+      {
+        "market_code": "OUTER",
+        "pre_mean_0330_0331_cpl": 104.55,
+        "post_mean_0401_0402_cpl": 102.2,
+        "raw_change_cpl": -2.35,
+        "relative_to_rouyn_change_cpl": -1.1,
+        "inferred_untaxed_increment_cpl": 0.96
+      },
+      {
+        "market_code": "COLLINES",
+        "pre_mean_0330_0331_cpl": 103.65,
+        "post_mean_0401_0402_cpl": 102.4,
+        "raw_change_cpl": -1.25,
+        "relative_to_rouyn_change_cpl": 0.0,
+        "inferred_untaxed_increment_cpl": 0.0
+      },
+      {
+        "market_code": "NORTH",
+        "pre_mean_0330_0331_cpl": 101.1,
+        "post_mean_0401_0402_cpl": 99.8,
+        "raw_change_cpl": -1.3,
+        "relative_to_rouyn_change_cpl": -0.05,
+        "inferred_untaxed_increment_cpl": 0.04
+      },
+      {
+        "market_code": "JOLIETTE",
+        "pre_mean_0330_0331_cpl": 105.15,
+        "post_mean_0401_0402_cpl": 103.9,
+        "raw_change_cpl": -1.25,
+        "relative_to_rouyn_change_cpl": 0.0,
+        "inferred_untaxed_increment_cpl": 0.0
+      },
+      {
+        "market_code": "ROUYN",
+        "pre_mean_0330_0331_cpl": 102.85,
+        "post_mean_0401_0402_cpl": 101.6,
+        "raw_change_cpl": -1.25,
+        "relative_to_rouyn_change_cpl": 0.0,
+        "inferred_untaxed_increment_cpl": 0.0
+      },
+      {
+        "market_code": "MONTREAL",
+        "pre_mean_0330_0331_cpl": 108.35,
+        "post_mean_0401_0402_cpl": 107.1,
+        "raw_change_cpl": -1.25,
+        "relative_to_rouyn_change_cpl": 0.0,
+        "inferred_untaxed_increment_cpl": 0.0
+      }
+    ]
+  },
+  "tax_assignments": [
+    {
+      "market_code": "NEAR",
+      "region": "Gatineau (00-15 km de l'Ontario)",
+      "member02_row_in_七市场税额表": 2,
+      "status": "member02_derived_medium_weights_pending",
+      "tax_change_cpl": 3.45,
+      "member02_I_signed_price_direction_cpl": -3.45,
+      "member02_effective_untaxed_increment_cpl_used": 3.0,
+      "member02_J_iqca_relative_jump_cpl": -3.45,
+      "member02_D_before_untaxed_raw": "1–4（按距离档，具体档【待核实】）",
+      "member02_E_after_untaxed_raw": "2–8（按距离档，具体档【待核实】）",
+      "member02_F_statutory_increment_raw": "4（最近档）至 1；区内跨档",
+      "member02_G_sample_effective_increment_raw": "IQCA 反推 3.00【待核实站点权重】",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中：法定档明确，样本平均增额由差分反推，权重待核",
+      "member02_iqca_inferred_untaxed_cpl": 3.0
+    },
+    {
+      "market_code": "OUTER",
+      "region": "Gatineau (15-20 km de l'Ontario) & MRC Papineau",
+      "member02_row_in_七市场税额表": 3,
+      "status": "member02_derived_medium_weights_pending",
+      "tax_change_cpl": 1.15,
+      "member02_I_signed_price_direction_cpl": -1.15,
+      "member02_effective_untaxed_increment_cpl_used": 1.0,
+      "member02_J_iqca_relative_jump_cpl": -1.1,
+      "member02_D_before_untaxed_raw": "1–4（按距离档，具体档【待核实】）",
+      "member02_E_after_untaxed_raw": "2–8（按距离档，具体档【待核实】）",
+      "member02_F_statutory_increment_raw": "较低档（1–2 为主）",
+      "member02_G_sample_effective_increment_raw": "IQCA 反推 0.96≈1.00【待核实站点权重】",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中：差分反推≈1，与法定较低档一致，权重待核",
+      "member02_iqca_inferred_untaxed_cpl": 0.96
+    },
+    {
+      "market_code": "COLLINES",
+      "region": "MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac",
+      "member02_row_in_七市场税额表": 4,
+      "status": "member02_zero_mediumhigh_designated_pending",
+      "tax_change_cpl": 0.0,
+      "member02_I_signed_price_direction_cpl": 0.0,
+      "member02_effective_untaxed_increment_cpl_used": 0.0,
+      "member02_J_iqca_relative_jump_cpl": 0.0,
+      "member02_D_before_untaxed_raw": "非边境档（0）",
+      "member02_E_after_untaxed_raw": "非边境档（0）",
+      "member02_F_statutory_increment_raw": "0",
+      "member02_G_sample_effective_increment_raw": "IQCA 相对 Rouyn 0.00",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中高：改革周无跳变；指定区待核",
+      "member02_iqca_inferred_untaxed_cpl": 0.0
+    },
+    {
+      "market_code": "NORTH",
+      "region": "MRC La Vallée-de-la-Gatineau/Pontiac (nord)",
+      "member02_row_in_七市场税额表": 5,
+      "status": "member02_zero_mediumhigh_designated_pending",
+      "tax_change_cpl": 0.0,
+      "member02_I_signed_price_direction_cpl": 0.0,
+      "member02_effective_untaxed_increment_cpl_used": 0.0,
+      "member02_J_iqca_relative_jump_cpl": -0.05,
+      "member02_D_before_untaxed_raw": "非边境档（0）",
+      "member02_E_after_untaxed_raw": "非边境档（0）",
+      "member02_F_statutory_increment_raw": "0",
+      "member02_G_sample_effective_increment_raw": "IQCA 相对 Rouyn −0.05",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中高：改革周无跳变；指定区待核",
+      "member02_iqca_inferred_untaxed_cpl": 0.04
+    },
+    {
+      "market_code": "JOLIETTE",
+      "region": "MRC Joliette",
+      "member02_row_in_七市场税额表": 6,
+      "status": "member02_zero_mediumhigh_designated_pending",
+      "tax_change_cpl": 0.0,
+      "member02_I_signed_price_direction_cpl": 0.0,
+      "member02_effective_untaxed_increment_cpl_used": 0.0,
+      "member02_J_iqca_relative_jump_cpl": 0.0,
+      "member02_D_before_untaxed_raw": "非边境档（0）",
+      "member02_E_after_untaxed_raw": "非边境档（0）",
+      "member02_F_statutory_increment_raw": "0",
+      "member02_G_sample_effective_increment_raw": "IQCA 相对 Rouyn 0.00",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中高：改革周无跳变；指定区待核",
+      "member02_iqca_inferred_untaxed_cpl": 0.0
+    },
+    {
+      "market_code": "ROUYN",
+      "region": "Rouyn-Noranda",
+      "member02_row_in_七市场税额表": 7,
+      "status": "member02_reference_zero_exposure_pending",
+      "tax_change_cpl": 0.0,
+      "member02_I_signed_price_direction_cpl": 0.0,
+      "member02_effective_untaxed_increment_cpl_used": 0.0,
+      "member02_J_iqca_relative_jump_cpl": 0.0,
+      "member02_D_before_untaxed_raw": "非边境档（0）",
+      "member02_E_after_untaxed_raw": "非边境档（0）",
+      "member02_F_statutory_increment_raw": "0",
+      "member02_G_sample_effective_increment_raw": "差分基准（恒为 0）",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "基准：定义为差分参照，绝对暴露待核",
+      "member02_iqca_inferred_untaxed_cpl": 0.0
+    },
+    {
+      "market_code": "MONTREAL",
+      "region": "Agglomération de Montréal (centre-est de l'île)",
+      "member02_row_in_七市场税额表": 8,
+      "status": "member02_zero_mediumhigh_artm_constant",
+      "tax_change_cpl": 0.0,
+      "member02_I_signed_price_direction_cpl": 0.0,
+      "member02_effective_untaxed_increment_cpl_used": 0.0,
+      "member02_J_iqca_relative_jump_cpl": 0.0,
+      "member02_D_before_untaxed_raw": "非边境档（0）",
+      "member02_E_after_untaxed_raw": "非边境档（0）",
+      "member02_F_statutory_increment_raw": "0",
+      "member02_G_sample_effective_increment_raw": "IQCA 相对 Rouyn 0.00",
+      "member02_price_effective_date_raw": "2015-04-01（公告日 2015-03-26）",
+      "member02_evidence_raw": "中高：改革周无跳变；ARTM 附加恒定",
+      "member02_iqca_inferred_untaxed_cpl": 0.0
+    }
+  ],
+  "counts": {
+    "raw_extracted_rows": 84377,
+    "raw_sources": 9,
+    "panel_rows": 364,
+    "panel_cols": 12,
+    "markets": 7,
+    "weeks": 52,
+    "main_window_gas_cells": 56,
+    "core6_rows": 312,
+    "daily_rows_separate": 55049,
+    "ontario_aux_rows": 104,
+    "pdf_cells_checked": 1456
+  },
+  "source_inventory": [
+    {
+      "source": "gas_weekly_2015",
+      "price_rows": 4836,
+      "regions": 93,
+      "distinct_dates": 52,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-28",
+      "value_min_cpl": 88.5,
+      "value_max_cpl": 148.0
+    },
+    {
+      "source": "premium_weekly_2015",
+      "price_rows": 4836,
+      "regions": 93,
+      "distinct_dates": 52,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-28",
+      "value_min_cpl": 102.1,
+      "value_max_cpl": 157.4
+    },
+    {
+      "source": "diesel_weekly_2015",
+      "price_rows": 4888,
+      "regions": 94,
+      "distinct_dates": 52,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-28",
+      "value_min_cpl": 101.2,
+      "value_max_cpl": 155.2
+    },
+    {
+      "source": "pme_weekly_2015",
+      "price_rows": 5096,
+      "regions": 98,
+      "distinct_dates": 52,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-28",
+      "value_min_cpl": 88.1,
+      "value_max_cpl": 125.9
+    },
+    {
+      "source": "gas_weekly_2016",
+      "price_rows": 4836,
+      "regions": 93,
+      "distinct_dates": 52,
+      "date_min": "2016-01-04",
+      "date_max": "2016-12-26",
+      "value_min_cpl": 80.3,
+      "value_max_cpl": 135.3
+    },
+    {
+      "source": "diesel_weekly_2016",
+      "price_rows": 4836,
+      "regions": 93,
+      "distinct_dates": 52,
+      "date_min": "2016-01-04",
+      "date_max": "2016-12-26",
+      "value_min_cpl": 90.9,
+      "value_max_cpl": 141.8
+    },
+    {
+      "source": "gas_daily_2014",
+      "price_rows": 13800,
+      "regions": 69,
+      "distinct_dates": 200,
+      "date_min": "2014-01-06",
+      "date_max": "2014-12-19",
+      "value_min_cpl": 98.4,
+      "value_max_cpl": 165.1
+    },
+    {
+      "source": "gas_daily_2015",
+      "price_rows": 17043,
+      "regions": 69,
+      "distinct_dates": 247,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-29",
+      "value_min_cpl": 87.4,
+      "value_max_cpl": 148.4
+    },
+    {
+      "source": "iqca_daily_2015",
+      "price_rows": 24206,
+      "regions": 98,
+      "distinct_dates": 247,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-29",
+      "value_min_cpl": 85.2,
+      "value_max_cpl": 125.9
+    }
+  ],
+  "weeks_2015": [
+    "2015-01-05",
+    "2015-01-12",
+    "2015-01-19",
+    "2015-01-26",
+    "2015-02-02",
+    "2015-02-09",
+    "2015-02-16",
+    "2015-02-23",
+    "2015-03-02",
+    "2015-03-09",
+    "2015-03-16",
+    "2015-03-23",
+    "2015-03-30",
+    "2015-04-06",
+    "2015-04-13",
+    "2015-04-20",
+    "2015-04-27",
+    "2015-05-04",
+    "2015-05-11",
+    "2015-05-18",
+    "2015-05-25",
+    "2015-06-01",
+    "2015-06-08",
+    "2015-06-15",
+    "2015-06-22",
+    "2015-06-29",
+    "2015-07-06",
+    "2015-07-13",
+    "2015-07-20",
+    "2015-07-27",
+    "2015-08-03",
+    "2015-08-10",
+    "2015-08-17",
+    "2015-08-24",
+    "2015-08-31",
+    "2015-09-07",
+    "2015-09-14",
+    "2015-09-21",
+    "2015-09-28",
+    "2015-10-05",
+    "2015-10-12",
+    "2015-10-19",
+    "2015-10-26",
+    "2015-11-02",
+    "2015-11-09",
+    "2015-11-16",
+    "2015-11-23",
+    "2015-11-30",
+    "2015-12-07",
+    "2015-12-14",
+    "2015-12-21",
+    "2015-12-28"
+  ],
+  "week_labels_weekday_monday": true,
+  "market_roles": {
+    "NEAR": "near",
+    "OUTER": "outer",
+    "COLLINES": "candidate_control",
+    "NORTH": "candidate_control",
+    "JOLIETTE": "candidate_control",
+    "ROUYN": "candidate_control",
+    "MONTREAL": "candidate_control"
+  },
+  "core6": [
+    "NEAR",
+    "COLLINES",
+    "NORTH",
+    "JOLIETTE",
+    "ROUYN",
+    "MONTREAL"
+  ],
+  "window_rules": {
+    "pre": [
+      "2015-02-23",
+      "2015-03-02",
+      "2015-03-09",
+      "2015-03-16"
+    ],
+    "transition": [
+      "2015-03-23",
+      "2015-03-30"
+    ],
+    "post": [
+      "2015-04-06",
+      "2015-04-13",
+      "2015-04-20",
+      "2015-04-27"
+    ]
+  },
+  "window_market_counts": {
+    "pre": {
+      "weeks": 4,
+      "markets": 7,
+      "rows": 28
+    },
+    "transition": {
+      "weeks": 2,
+      "markets": 7,
+      "rows": 14
+    },
+    "post": {
+      "weeks": 4,
+      "markets": 7,
+      "rows": 28
+    },
+    "outside": {
+      "weeks": 42,
+      "markets": 7,
+      "rows": 294
+    }
+  },
+  "merge_audit": [
+    {
+      "price_field": "gas_cpl",
+      "right_source": "gas_weekly_2015",
+      "left_rows_before": 364,
+      "right_rows_after_seven_market_filter": 364,
+      "matched_both": 364,
+      "left_unmatched": 0,
+      "right_unmatched": 0,
+      "rows_after": 364,
+      "rows_added": 0,
+      "value_nonmissing_after": 364
+    },
+    {
+      "price_field": "premium_cpl",
+      "right_source": "premium_weekly_2015",
+      "left_rows_before": 364,
+      "right_rows_after_seven_market_filter": 364,
+      "matched_both": 364,
+      "left_unmatched": 0,
+      "right_unmatched": 0,
+      "rows_after": 364,
+      "rows_added": 0,
+      "value_nonmissing_after": 364
+    },
+    {
+      "price_field": "diesel_cpl",
+      "right_source": "diesel_weekly_2015",
+      "left_rows_before": 364,
+      "right_rows_after_seven_market_filter": 364,
+      "matched_both": 364,
+      "left_unmatched": 0,
+      "right_unmatched": 0,
+      "rows_after": 364,
+      "rows_added": 0,
+      "value_nonmissing_after": 364
+    },
+    {
+      "price_field": "pme_cpl",
+      "right_source": "pme_weekly_2015",
+      "left_rows_before": 364,
+      "right_rows_after_seven_market_filter": 364,
+      "matched_both": 364,
+      "left_unmatched": 0,
+      "right_unmatched": 0,
+      "rows_after": 364,
+      "rows_added": 0,
+      "value_nonmissing_after": 364
+    }
+  ],
+  "sample_construction": [
+    {
+      "step": "0",
+      "stage": "pilot 原始提取",
+      "rule": "9 个 PDF → extracted_prices.csv；一行=来源×地区×日期 的一个价格单元格",
+      "rows_before": 84377,
+      "rows_removed": 0,
+      "rows_after": 84377,
+      "unit": "价格单元格",
+      "note": "9 来源逐源行数/地区数均与来源清单一致；无空值、无重复键"
+    },
+    {
+      "step": "1",
+      "stage": "取 2015 汽油周度主结果变量",
+      "rule": "source = gas_weekly_2015",
+      "rows_before": 84377,
+      "rows_removed": 79541,
+      "rows_after": 4836,
+      "unit": "价格单元格",
+      "note": "未取其他来源作主结果变量；premium/diesel/PME 稍后按地区×周作为列连接；日度不进面板"
+    },
+    {
+      "step": "2",
+      "stage": "精确匹配 markets.csv 七地区",
+      "rule": "region ∈ markets.csv 的 7 个完整名称",
+      "rows_before": 4836,
+      "rows_removed": 4472,
+      "rows_after": 364,
+      "unit": "价格单元格",
+      "note": "7 市场 × 52 周 = 364；其余 86 个地区的 4,472 个价格格不进入本面板"
+    },
+    {
+      "step": "3",
+      "stage": "长表转宽表并建立平衡网格",
+      "rule": "一行=地区×周，汽油 52 列为宽表后重排为面板结构",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "重排不改观测集合；每地区 52 周齐全"
+    },
+    {
+      "step": "4",
+      "stage": "左连接 premium",
+      "rule": "key = (region, week_label)，多对一校验",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "right 364 行；matched 364；主表未匹配 0；右表未用 0；premium 非缺失 364"
+    },
+    {
+      "step": "5",
+      "stage": "左连接 diesel",
+      "rule": "key = (region, week_label)，多对一校验",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "right 364 行；matched 364；主表未匹配 0；右表未用 0；diesel 非缺失 364"
+    },
+    {
+      "step": "6",
+      "stage": "左连接 pme",
+      "rule": "key = (region, week_label)，多对一校验",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "right 364 行；matched 364；主表未匹配 0；右表未用 0；pme 非缺失 364"
+    },
+    {
+      "step": "7",
+      "stage": "标记研究窗口（保留全年）",
+      "rule": "pre = 2/23–3/16 四周；post = 4/6–4/27 四周；3/23、3/30 = transition；其余 = outside",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "标记而非删行；全七市场主窗口 pre+post = 56 格；六核心主窗口=48；outside 294 行"
+    },
+    {
+      "step": "8",
+      "stage": "六核心地区子样本",
+      "rule": "in_core6 == 1，即 NEAR + 五个 candidate_control，不含 OUTER",
+      "rows_before": 364,
+      "rows_removed": 52,
+      "rows_after": 312,
+      "unit": "市场×周观测",
+      "note": "子样本指标，不删除面板行；OUTER 留作低剂量比较；六核心各自 gas/diesel/PME 共同 52 周"
+    },
+    {
+      "step": "9",
+      "stage": "按 2 号成员税额表回填（v2 最终）",
+      "rule": "market_code → 2 号表 I 列含税全额传导基准取反；不增删观测、不插值",
+      "rows_before": 364,
+      "rows_removed": 0,
+      "rows_after": 364,
+      "unit": "市场×周观测",
+      "note": "tax_change_cpl 非缺失 364/364；NEAR +3.45、OUTER +1.15、其余 0.00 ¢/L；tax_evidence_status 四类按下表/审计映射，数值已填但制度与权重待核项仍保留"
+    }
+  ],
+  "missing_counts": {
+    "region": 0,
+    "market_code": 0,
+    "market_role": 0,
+    "in_core6": 0,
+    "week_label": 0,
+    "window": 0,
+    "gas_cpl": 0,
+    "premium_cpl": 0,
+    "diesel_cpl": 0,
+    "pme_cpl": 0,
+    "tax_change_cpl": 0,
+    "tax_evidence_status": 0
+  },
+  "missing_pct": {
+    "region": 0.0,
+    "market_code": 0.0,
+    "market_role": 0.0,
+    "in_core6": 0.0,
+    "week_label": 0.0,
+    "window": 0.0,
+    "gas_cpl": 0.0,
+    "premium_cpl": 0.0,
+    "diesel_cpl": 0.0,
+    "pme_cpl": 0.0,
+    "tax_change_cpl": 0.0,
+    "tax_evidence_status": 0.0
+  },
+  "tax_evidence_status_counts": {
+    "member02_zero_mediumhigh_designated_pending": 156,
+    "member02_derived_medium_weights_pending": 104,
+    "member02_reference_zero_exposure_pending": 52,
+    "member02_zero_mediumhigh_artm_constant": 52
+  },
+  "tax_boundary": "v2 已收到并回填 2 号成员 team/02/02_税额.xlsx（v1.0）。tax_change_cpl 为 2 号表 I 列『含税全额传导基准』的价格方向取反：NEAR=+3.45、OUTER=+1.15、其余五市场=0.00 ¢/L；正=减税力度，不是价格水平、不是回归估计，也不是近组减对照的差值。它是本市场相对无该项改革的汽油名义全额传导基准，仅对汽油。近组−外组=3.45−1.15=2.30；近组−零对照=3.45。2 号采用相加口径 1.149750（GST5%+QST9.975%）；复合口径约3.46/1.15，二者差异留稳健性说明。tax_evidence_status 逐市场记录证据档位：NEAR/OUTER 中（差分反推，站点权重待核）；COLLINES/NORTH/JOLIETTE 中高（非边境法定0，指定区覆盖待核）；ROUYN 为差分参照，绝对暴露待核；MONTREAL 中高（非边境0，ARTM +3¢/L 恒定只影响水平）。数值填满不等于税额、权重或因果效应已独立证实。不用 IQCA 反推去替换 2 号表基准，也不把本列推广到 premium/diesel/PME。",
+  "core6_common_weeks_required": {
+    "NEAR": 52,
+    "COLLINES": 52,
+    "NORTH": 52,
+    "JOLIETTE": 52,
+    "ROUYN": 52,
+    "MONTREAL": 52
+  },
+  "pdf_check_summary": [
+    {
+      "series": "gas",
+      "price_field": "gas_cpl",
+      "source_pdf": "sources/gas_weekly_2015.pdf",
+      "target_cells": 364,
+      "located_cells": 364,
+      "matched_cells": 364,
+      "mismatched_cells": 0,
+      "printed_page_min": 2,
+      "printed_page_max": 16,
+      "footer_revision_date_nonblank": "2016-03-07",
+      "pdf_metadata_creation_date": "2016-03-07"
+    },
+    {
+      "series": "premium",
+      "price_field": "premium_cpl",
+      "source_pdf": "sources/premium_weekly_2015.pdf",
+      "target_cells": 364,
+      "located_cells": 364,
+      "matched_cells": 364,
+      "mismatched_cells": 0,
+      "printed_page_min": 2,
+      "printed_page_max": 16,
+      "footer_revision_date_nonblank": "2016-03-07",
+      "pdf_metadata_creation_date": "2016-03-07"
+    },
+    {
+      "series": "diesel",
+      "price_field": "diesel_cpl",
+      "source_pdf": "sources/diesel_weekly_2015.pdf",
+      "target_cells": 364,
+      "located_cells": 364,
+      "matched_cells": 364,
+      "mismatched_cells": 0,
+      "printed_page_min": 2,
+      "printed_page_max": 15,
+      "footer_revision_date_nonblank": "",
+      "pdf_metadata_creation_date": "2016-01-08"
+    },
+    {
+      "series": "pme",
+      "price_field": "pme_cpl",
+      "source_pdf": "sources/pme_weekly_2015.pdf",
+      "target_cells": 364,
+      "located_cells": 364,
+      "matched_cells": 364,
+      "mismatched_cells": 0,
+      "printed_page_min": 1,
+      "printed_page_max": 12,
+      "footer_revision_date_nonblank": "",
+      "pdf_metadata_creation_date": "2019-04-03"
+    }
+  ],
+  "pdf_anchor_checks": [
+    {
+      "market_code": "NEAR",
+      "region": "Gatineau (00-15 km de l'Ontario)",
+      "week_label": "2015-02-23",
+      "gas_cpl": 100.4,
+      "source_pdf": "sources/gas_weekly_2015.pdf",
+      "pdf_printed_page": 3,
+      "pdf_row_label_raw": "7. Gatineau (00-15 km de l'Ontario)",
+      "pdf_col_index_1based": 8,
+      "pdf_cell_raw": "100,4",
+      "page_revision_date": "2016-03-07",
+      "pdf_metadata_creation_date": "2016-03-07"
+    },
+    {
+      "market_code": "NEAR",
+      "region": "Gatineau (00-15 km de l'Ontario)",
+      "week_label": "2015-04-06",
+      "gas_cpl": 104.7,
+      "source_pdf": "sources/gas_weekly_2015.pdf",
+      "pdf_printed_page": 6,
+      "pdf_row_label_raw": "7. Gatineau (00-15 km de l'Ontario)",
+      "pdf_col_index_1based": 3,
+      "pdf_cell_raw": "104,7",
+      "page_revision_date": "2016-03-07",
+      "pdf_metadata_creation_date": "2016-03-07"
+    }
+  ],
+  "pdf_line_number_note": "pdf_header_line_1based / pdf_row_line_1based 是该印刷页 pdftotext 文本的行号（从1计），以便人工定位。",
+  "daily_coverage": [
+    {
+      "source": "gas_daily_2014",
+      "rows": 13800,
+      "n_regions": 69,
+      "n_dates": 200,
+      "date_min": "2014-01-06",
+      "date_max": "2014-12-19",
+      "n_rows_with_exact_market_name": 200,
+      "matched_market_codes": "ROUYN",
+      "used_in_main_panel": 0
+    },
+    {
+      "source": "gas_daily_2015",
+      "rows": 17043,
+      "n_regions": 69,
+      "n_dates": 247,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-29",
+      "n_rows_with_exact_market_name": 247,
+      "matched_market_codes": "ROUYN",
+      "used_in_main_panel": 0
+    },
+    {
+      "source": "iqca_daily_2015",
+      "rows": 24206,
+      "n_regions": 98,
+      "n_dates": 247,
+      "date_min": "2015-01-05",
+      "date_max": "2015-12-29",
+      "n_rows_with_exact_market_name": 1729,
+      "matched_market_codes": "COLLINES;JOLIETTE;MONTREAL;NEAR;NORTH;OUTER;ROUYN",
+      "used_in_main_panel": 0
+    }
+  ],
+  "daily_gas_2015_weekdays_absent_inside_range": [
+    "2015-04-03",
+    "2015-04-06",
+    "2015-05-18",
+    "2015-06-24",
+    "2015-07-01",
+    "2015-09-07",
+    "2015-10-12",
+    "2015-12-24",
+    "2015-12-25",
+    "2015-12-28"
+  ],
+  "ontario_aux_summary": {
+    "filter": "Fuel Type == Regular Unleaded Gasoline; Date in 2015-01-01..2016-12-31; Ottawa column",
+    "rows": 104,
+    "rows_2015": 52,
+    "rows_2016": 52,
+    "weekday_counts": {
+      "Monday": 92,
+      "Tuesday": 11,
+      "Wednesday": 1
+    },
+    "exact_matches_to_quebec_week_label_2015": 46,
+    "used_in_main_panel": false,
+    "note": "ON 原始日期多为周一/周二/周三；仅按日期字面匹配做审计，不把 Ottawa 值并入面板、不推断对齐规则。"
+  },
+  "files_written": [
+    "04_panel_v2.csv",
+    "04_mainwindow_gas_7x8.csv",
+    "04_daily_prices.csv",
+    "04_daily_coverage.csv",
+    "04_aux_ontario_regular_2015_2016.csv",
+    "04_pdf_cell_check_weekly2015.csv",
+    "04_core6_coverage.csv",
+    "04_audit_summary.json"
+  ]
+}

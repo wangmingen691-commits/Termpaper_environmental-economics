@@ -1,0 +1,9 @@
+# 04号数据组 v1：已在 Windows + Python 3.13.7 实测的版本。
+# 安装：python -m pip install -r team/04/delivery/04_requirements.txt
+numpy==2.4.4
+pandas==3.0.2
+openpyxl==3.1.5
+python-docx==1.2.0
+
+# 另需系统工具 poppler 的 pdftotext（做 PDF 逐格回查；不是 pip 包）。
+# 本轮实测 poppler 26.09.0；也可用 04_*.py 的 --pdftotext 参数指定其路径。

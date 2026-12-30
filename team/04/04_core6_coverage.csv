@@ -1,0 +1,25 @@
+﻿market_code,region,series,price_field,weeks_expected,weeks_nonmissing,coverage_ratio,pdf_cells_matched
+NEAR,Gatineau (00-15 km de l'Ontario),gas,gas_cpl,52,52,1.0000,52
+NEAR,Gatineau (00-15 km de l'Ontario),diesel,diesel_cpl,52,52,1.0000,52
+NEAR,Gatineau (00-15 km de l'Ontario),pme,pme_cpl,52,52,1.0000,52
+NEAR,Gatineau (00-15 km de l'Ontario),premium,premium_cpl,52,52,1.0000,52
+COLLINES,MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac,gas,gas_cpl,52,52,1.0000,52
+COLLINES,MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac,diesel,diesel_cpl,52,52,1.0000,52
+COLLINES,MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac,pme,pme_cpl,52,52,1.0000,52
+COLLINES,MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac,premium,premium_cpl,52,52,1.0000,52
+NORTH,MRC La Vallée-de-la-Gatineau/Pontiac (nord),gas,gas_cpl,52,52,1.0000,52
+NORTH,MRC La Vallée-de-la-Gatineau/Pontiac (nord),diesel,diesel_cpl,52,52,1.0000,52
+NORTH,MRC La Vallée-de-la-Gatineau/Pontiac (nord),pme,pme_cpl,52,52,1.0000,52
+NORTH,MRC La Vallée-de-la-Gatineau/Pontiac (nord),premium,premium_cpl,52,52,1.0000,52
+JOLIETTE,MRC Joliette,gas,gas_cpl,52,52,1.0000,52
+JOLIETTE,MRC Joliette,diesel,diesel_cpl,52,52,1.0000,52
+JOLIETTE,MRC Joliette,pme,pme_cpl,52,52,1.0000,52
+JOLIETTE,MRC Joliette,premium,premium_cpl,52,52,1.0000,52
+ROUYN,Rouyn-Noranda,gas,gas_cpl,52,52,1.0000,52
+ROUYN,Rouyn-Noranda,diesel,diesel_cpl,52,52,1.0000,52
+ROUYN,Rouyn-Noranda,pme,pme_cpl,52,52,1.0000,52
+ROUYN,Rouyn-Noranda,premium,premium_cpl,52,52,1.0000,52
+MONTREAL,Agglomération de Montréal (centre-est de l'île),gas,gas_cpl,52,52,1.0000,52
+MONTREAL,Agglomération de Montréal (centre-est de l'île),diesel,diesel_cpl,52,52,1.0000,52
+MONTREAL,Agglomération de Montréal (centre-est de l'île),pme,pme_cpl,52,52,1.0000,52
+MONTREAL,Agglomération de Montréal (centre-est de l'île),premium,premium_cpl,52,52,1.0000,52
