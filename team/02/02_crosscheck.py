@@ -1,85 +1,111 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-2 号（张嘉）政策税额核验 · IQCA 交叉验证可运行脚本
-用途：从仓库抽取表复算 2015-04-01 生效前后各市场相对 Rouyn-Noranda 的
-      IQCA 日均跳变，并与法定含税减税全额传导基准对照。
+张嘉任务2：政策税额口径、挂牌价与IQCA成本指标的复核脚本。
 
-运行（在仓库根目录）：
-    python team/02/02_crosscheck.py
-依赖：仅标准库。数据输入：pilot_output/extracted_prices.csv
-来源：sources/iqca_daily_2015.pdf（Régie de l'énergie, IQCA 日表，¢/L）
+输入：pilot_output/extracted_prices.csv
+输出：终端打印七个市场的消费者挂牌价描述统计及IQCA成本端诊断。
+
+运行：python team/02/02_crosscheck.py
+仅依赖Python标准库。
+
+注意：
+- gas_weekly_2015 对应 Régie 的 ordinary gasoline weekly average price series，
+  是地区平均泵价/挂牌零售价（消费者价格），不是IQCA。
+- iqca_daily_2015 是 Indicateur quotidien des coûts d'acquisition，
+  属于零售商采购成本指标，不是消费者支付价格。
+- 所有窗口差异均为描述性统计，不自动构成DID或因果传导率。
 """
-import csv, os
+import csv
+import os
+from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-DATA = os.path.join(ROOT, 'pilot_output', 'extracted_prices.csv')
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+DATA = os.path.join(ROOT, "pilot_output", "extracted_prices.csv")
 
-# markets.csv 的七个市场（code -> 完整原名）
 MARKETS = [
-    ('NEAR',     "Gatineau (00-15 km de l'Ontario)"),
-    ('OUTER',    "Gatineau (15-20 km de l'Ontario) & MRC Papineau"),
-    ('COLLINES', "MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac"),
-    ('NORTH',    "MRC La Vallée-de-la-Gatineau/Pontiac (nord)"),
-    ('JOLIETTE', "MRC Joliette"),
-    ('ROUYN',    "Rouyn-Noranda"),
-    ('MONTREAL', "Agglomération de Montréal (centre-est de l'île)"),
+    ("NEAR", "Gatineau (00-15 km de l'Ontario)"),
+    ("OUTER", "Gatineau (15-20 km de l'Ontario) & MRC Papineau"),
+    ("COLLINES", "MRC Collines-de-l'Outaouais & sud de Vallée-de-la-Gatineau/Pontiac"),
+    ("NORTH", "MRC La Vallée-de-la-Gatineau/Pontiac (nord)"),
+    ("JOLIETTE", "MRC Joliette"),
+    ("ROUYN", "Rouyn-Noranda"),
+    ("MONTREAL", "Agglomération de Montréal (centre-est de l'île)"),
 ]
 
-# 交叉验证窗口（IQCA 日表实际交易日，生效日 2015-04-01）
-PRE  = ['2015-03-30', '2015-03-31']
-POST = ['2015-04-01', '2015-04-02']
+# 与组内统一的四周窗口一致；跳过3月23日、3月30日两个过渡/标签周。
+PRE_WEEKS = ["2015-02-23", "2015-03-02", "2015-03-09", "2015-03-16"]
+POST_WEEKS = ["2015-04-06", "2015-04-13", "2015-04-20", "2015-04-27"]
+IQCA_PRE = ["2015-03-30", "2015-03-31"]
+IQCA_POST = ["2015-04-01", "2015-04-02"]
 
-# 销售税：联邦 GST 5%，魁省 QST 9.975%
-GST, QST = 0.05, 0.09975
-MULT_ADD = 1 + GST + QST            # 简化相加口径：1.149750（组长验收口径）
-MULT_COMP = (1 + GST) * (1 + QST)   # 复合口径（QST 税基含 GST）：1.1547375
+GST = 0.05
+QST = 0.09975
+# QST税基包含GST；用于政策税额变化的复合税上税换算。
+TAX_MULTIPLIER = (1 + GST) * (1 + QST)
 
-# 由 IQCA 交叉验证反推的样本平均有效减额（未计销售税，¢/L）。
-# 改革当周调查站点权重未取得，故用差分反推暂代，标【待核实】。
-EFF_PRETIME = {'NEAR': 3.00, 'OUTER': 1.00, 'COLLINES': 0.00,
-               'NORTH': 0.00, 'JOLIETTE': 0.00, 'ROUYN': 0.00, 'MONTREAL': 0.00}
+def mean(values):
+    if not values:
+        raise ValueError("窗口内没有可用观测")
+    return sum(values) / len(values)
 
+def load_data():
+    data = defaultdict(lambda: defaultdict(dict))
+    with open(DATA, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            data[row["source"]][row["region"]][row["date"]] = float(row["cents_per_litre"])
+    return data
 
-def mean(xs):
-    return sum(xs) / len(xs)
+def get_window(series, region, dates):
+    missing = [d for d in dates if d not in series.get(region, {})]
+    if missing:
+        raise ValueError(f"{region} 缺少日期：{missing}")
+    return mean([series[region][d] for d in dates])
 
+def print_retail(data):
+    series = data["gas_weekly_2015"]
+    changes = {}
+    print("\n一、普通汽油每周平均泵价/挂牌零售价（消费者价格，¢/L）")
+    print("窗口：政策前 2015-02-23 至 03-16 四周；政策后 2015-04-06 至 04-27 四周")
+    print(f"{'市场':<10}{'前期均价':>11}{'后期均价':>11}{'前后变化':>11}")
+    for code, region in MARKETS:
+        pre = get_window(series, region, PRE_WEEKS)
+        post = get_window(series, region, POST_WEEKS)
+        changes[code] = post - pre
+        print(f"{code:<10}{pre:>11.2f}{post:>11.2f}{changes[code]:>+11.2f}")
+    controls = ["COLLINES", "NORTH", "JOLIETTE", "ROUYN", "MONTREAL"]
+    control_change = mean([changes[c] for c in controls])
+    print(f"五个候选对照市场的平均前后变化（市场等权）：{control_change:+.3f} ¢/L")
+    print(f"NEAR减五区等权平均变化：{changes['NEAR'] - control_change:+.3f} ¢/L")
+    print("解释边界：该数值是两个窗口均值之差，不是含固定效应、趋势或推断的正式DID估计。")
 
-def load_iqca():
-    out = {name: {} for _, name in MARKETS}
-    with open(DATA, encoding='utf-8-sig', newline='') as f:
-        for r in csv.DictReader(f):
-            if r['source'] == 'iqca_daily_2015' and r['region'] in out:
-                out[r['region']][r['date']] = float(r['cents_per_litre'])
-    return out
-
+def print_iqca(data):
+    series = data["iqca_daily_2015"]
+    print("\n二、IQCA采购成本指标（成本端辅助诊断，不是消费者泵价，¢/L）")
+    print("窗口：2015-03-30/31 对比 2015-04-01/02")
+    print(f"{'市场':<10}{'前期均值':>11}{'后期均值':>11}{'变化':>11}")
+    changes = {}
+    for code, region in MARKETS:
+        pre = get_window(series, region, IQCA_PRE)
+        post = get_window(series, region, IQCA_POST)
+        changes[code] = post - pre
+        print(f"{code:<10}{pre:>11.2f}{post:>11.2f}{changes[code]:>+11.2f}")
+    print("相对Rouyn-Noranda变化：")
+    for code, _ in MARKETS:
+        print(f"  {code:<10}{changes[code] - changes['ROUYN']:+.2f} ¢/L")
+    print("注意：IQCA序列只能作为成本端/监管指标的辅助诊断，不可据此声称消费者价格实现全额传导。")
 
 def main():
-    d = load_iqca()
-    pre = {c: mean([d[n][x] for x in PRE if x in d[n]]) for c, n in MARKETS}
-    post = {c: mean([d[n][x] for x in POST if x in d[n]]) for c, n in MARKETS}
-    delta = {c: post[c] - pre[c] for c, _ in MARKETS}
-    d_raw = {c: delta[c] - delta['ROUYN'] for c, _ in MARKETS}
+    data = load_data()
+    print_retail(data)
+    print_iqca(data)
+    print("\n三、法定税额与销售税换算")
+    print("2015年4月1日边境减税增额（安省/新不伦瑞克）：<5km=4¢/L；5–<10km=3¢/L；10–<15km=2¢/L；15–<20km=1¢/L。")
+    print(f"GST={GST:.3%}；QST={QST:.3%}；复合税上税乘数={TAX_MULTIPLIER:.7f}")
+    print(f"每减少1¢/L省燃油税，含GST/QST的理论价格变化约为{TAX_MULTIPLIER:.4f}¢/L。")
+    print("NEAR为0–15km聚合区，不能将最近档4¢/L直接赋给整个NEAR；须取得站点档位及适当权重后再计算组均有效暴露。")
+    print("在未核实控制区政策暴露、共同趋势、同期冲击和站点权重前，不计算或报告因果传导率。")
 
-    print('IQCA 交叉验证（¢/L）｜pre=03-30/31 均值，post=04-01/02 均值，基准=Rouyn-Noranda')
-    print('GST=5%%, QST=9.975%%, 相加乘数=%.6f, 复合乘数=%.6f' % (MULT_ADD, MULT_COMP))
-    print('%-9s %8s %8s %8s %12s %12s %12s' %
-          ('code', 'pre', 'post', 'd_raw', 'd_rel_Rouyn', '有效减额(税前)', '含税基准'))
-    for c, _ in MARKETS:
-        eff = EFF_PRETIME[c]
-        bench = -eff * MULT_ADD
-        print('%-9s %8.2f %8.2f %+8.2f %+12.2f %12.2f %12.2f' %
-              (c, pre[c], post[c], delta[c], d_raw[c], eff, bench))
-
-    near = d_raw['NEAR']
-    outer = d_raw['OUTER']
-    print('\n近组 − 外组含税跳变差 = %.3f ¢/L' % (near - outer))
-    print('法定口径 (3 − 1) ¢/L 税前：相加 %.3f ¢/L，复合 %.3f ¢/L' %
-          (2 * MULT_ADD, 2 * MULT_COMP))
-    print('近组反推税前有效减额 = %.3f ¢/L（相加口径）' % (abs(near) / MULT_ADD))
-    print('外组反推税前有效减额 = %.3f ¢/L（相加口径）' % (abs(outer) / MULT_ADD))
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
