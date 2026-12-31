@@ -9,7 +9,7 @@
 | 编号、姓名与岗位 | 证据进展 | 中文稿 | 最新交付链接及版本 | 下一步或需要谁帮忙 | 更新时间 |
 |---|---|---|---|---|---|
 | [1 王铭恩 · 组长](team/01/README.md) | 进行中 | 待复核 | [中文引言和合稿目录](team/01/README.md) | 收集组员交付，分别接收 5、7 号首版 | 12-06 |
-| [2 张嘉 · 政策](team/02/README.md) | 待复核（v2.0已纠正IQCA/泵价混用及GST/QST乘数；站点税档权重、指定区覆盖待核） | 待更新（原Word为旧版） | [v2.0复核报告](team/02/02_复核与完善报告_v2.md) · [修订脚本](team/02/02_crosscheck.py) · [原税额表](team/02/02_税额.xlsx，待重制) · [原制度稿](team/02/02_制度背景.docx，待重制) | 请4号提供改革周站点坐标/权重、周标签与IQCA指标定义；5、6号先用泵价序列，不以IQCA估计传导率 | 12-31 |
+| [2 张嘉 · 政策](team/02/README.md) | v2.1已核IQCA税项、样本平均口径及COLLINES指定区线索；2015逐站样本/档位仍待Régie提供 | 已重制本地Word/Excel；GitHub二进制替换待同步 | [专项核验v2.1](team/02/02_站点与控制组专项核验_v2.1.md) · [税额表CSV](team/02/02_税额表_修订版.csv) · [法文资料申请草稿](team/02/02_Régie站点资料申请草稿_fr.md) · [修订脚本](team/02/02_crosscheck.py) | 向Régie申请2015样本站点匿名ID/坐标/分档数量及样本平均算法；COLLINES历史样本冲突待核 | 12-31
 | [3 曾梓航 · 文献](team/03/README.md) | 待填 | 待填 | — | 给 1 号文献矩阵，给 5、6 号可检验预测 | — |
 | [4 罗维笑 · 数据](team/04/README.md) | 待复核 | 待复核 | https://github.com/wangmingen691-commits/Termpaper_environmental-economics/blob/main/team/04/04_panel_v2.csv | 向 5、6 号发布面板及字典 | 12-30 |
 | [5 周勇 · 主估计](team/05/README.md) | 待填 | 待填 | — | 先向组长交主表，等 7 号交卷后核对 | — |
